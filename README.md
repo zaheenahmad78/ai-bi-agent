@@ -1,10 +1,6 @@
-﻿# AI Business Intelligence Agent
+# AI Business Intelligence Agent
 
 Ask questions about your business data in plain English and get an AI-written insight, the generated SQL, and an interactive chart.
-
-## Screenshots
-![Dashboard](docs/dashboard.png)
-![Blocked query](docs/blocked.png)
 
 ## Screenshots
 ![Dashboard](docs/dashboard.png)
@@ -39,5 +35,3 @@ FastAPI, PostgreSQL, Redis, SQLAlchemy, Docker Compose, React (Vite), Plotly.js
 
 ## Roadmap
 CSV/PDF export, forecasting, deployment.
-
-
