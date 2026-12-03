@@ -3,7 +3,7 @@ import axios from 'axios';
 import Plotly from 'plotly.js-dist-min';
 import './App.css';
 
-const API = 'http://localhost:8000';
+const API = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 
 const SAMPLE_QUESTIONS = [
   'Which product generated highest revenue?',
