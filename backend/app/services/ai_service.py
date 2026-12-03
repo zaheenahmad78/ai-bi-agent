@@ -4,7 +4,6 @@ from sqlalchemy import text
 from app.database import SessionLocal
 from app.core.config import settings
 
-# Groq ka base_url (OpenAI compatible)
 client = OpenAI(
     api_key=settings.OPENAI_API_KEY,
     base_url="https://api.groq.com/openai/v1"
@@ -20,7 +19,6 @@ FORBIDDEN_KEYWORDS = [
 ]
 
 ALLOWED_TABLES = {"customers", "products", "orders"}
-
 
 def validate_sql(sql: str) -> str:
     if not sql or not sql.strip():
@@ -56,7 +54,6 @@ def validate_sql(sql: str) -> str:
         raise ValueError(f"Unknown or restricted table: {', '.join(sorted(unknown))}")
 
     return cleaned
-
 
 def generate_sql_from_question(question: str) -> str:
     schema = """
@@ -104,14 +101,11 @@ def generate_sql_from_question(question: str) -> str:
 
     return sql
 
-
 def generate_insight(question: str, data: list):
-    """Data dekh kar 2-3 line ka business insight deta hai.
-    Fail ho jaye toh None return karta hai (app crash nahi hoga)."""
     if not data:
         return None
 
-    rows = data[:20]  # zyada data AI ko nahi bhejna
+    rows = data[:20]
 
     prompt = f"""
     You are a business data analyst. A user asked this question about their business:
@@ -139,7 +133,6 @@ def generate_insight(question: str, data: list):
         return insight or None
     except Exception:
         return None
-
 
 def execute_sql_and_get_answer(sql_query: str):
     db = SessionLocal()

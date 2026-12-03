@@ -19,7 +19,6 @@ const CHART_TYPES = [
   { id: 'pie', label: '🥧 Pie' },
 ];
 
-// Time wala data (2026-10, 2026-10-05) ho toh line chart, warna bar
 const detectChartType = (data) => {
   if (!data || data.length === 0) return 'bar';
   const firstKey = Object.keys(data[0])[0];
@@ -30,17 +29,15 @@ const detectChartType = (data) => {
 };
 
 function App() {
-  // ----- auth state -----
   const [token, setToken] = useState(localStorage.getItem('token') || '');
   const [userEmail, setUserEmail] = useState(localStorage.getItem('email') || '');
-  const [authMode, setAuthMode] = useState('login'); // login | register
+  const [authMode, setAuthMode] = useState('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState('');
   const [authInfo, setAuthInfo] = useState('');
 
-  // ----- query state -----
   const [question, setQuestion] = useState('');
   const [answer, setAnswer] = useState('');
   const [sql, setSql] = useState('');
@@ -52,7 +49,6 @@ function App() {
 
   const chartRef = useRef(null);
 
-  // ---------- auth ----------
   const handleLogout = (message = '') => {
     localStorage.removeItem('token');
     localStorage.removeItem('email');
@@ -114,7 +110,6 @@ function App() {
     }
   };
 
-  // ---------- history ----------
   const fetchHistory = async () => {
     if (!token) return;
     try {
@@ -129,7 +124,6 @@ function App() {
     }
   };
 
-  // ---------- query ----------
   const runQuery = async (q) => {
     if (!q.trim()) {
       setError('Please type a question.');
@@ -156,7 +150,6 @@ function App() {
         const type = detectChartType(rows);
         let finalRows = rows;
 
-        // Time data ko purane se naye ke order mein lagao
         if (type === 'line') {
           const key = Object.keys(rows[0])[0];
           finalRows = [...rows].sort((a, b) =>
@@ -186,10 +179,8 @@ function App() {
 
   useEffect(() => {
     if (token) fetchHistory();
-    // eslint-disable-next-line
   }, [token]);
 
-  // ---------- chart ----------
   useEffect(() => {
     if (!chartData || chartData.length === 0 || !chartRef.current) return;
 
@@ -201,121 +192,34 @@ function App() {
     let layout;
 
     if (chartType === 'pie') {
-      plotData = [
-        {
-          labels: xValues,
-          values: yValues,
-          type: 'pie',
-          textinfo: 'label+percent',
-          hole: 0.3,
-        },
-      ];
+      plotData = [{ labels: xValues, values: yValues, type: 'pie', textinfo: 'label+percent', hole: 0.3 }];
       layout = { width: 700, height: 400, title: 'Result' };
     } else if (chartType === 'line') {
-      plotData = [
-        {
-          x: xValues,
-          y: yValues,
-          type: 'scatter',
-          mode: 'lines+markers',
-          line: { color: '#007bff', width: 3 },
-          marker: { size: 8 },
-        },
-      ];
-      layout = {
-        width: 700,
-        height: 400,
-        title: 'Result',
-        xaxis: { title: keys[0], type: 'category' },
-        yaxis: { title: keys[1] },
-      };
+      plotData = [{ x: xValues, y: yValues, type: 'scatter', mode: 'lines+markers', line: { color: '#007bff', width: 3 }, marker: { size: 8 } }];
+      layout = { width: 700, height: 400, title: 'Result', xaxis: { title: keys[0], type: 'category' }, yaxis: { title: keys[1] } };
     } else {
-      plotData = [
-        {
-          x: xValues,
-          y: yValues,
-          type: 'bar',
-          marker: { color: '#007bff' },
-        },
-      ];
-      layout = {
-        width: 700,
-        height: 400,
-        title: 'Result',
-        xaxis: { title: keys[0], type: 'category' },
-        yaxis: { title: keys[1] },
-      };
+      plotData = [{ x: xValues, y: yValues, type: 'bar', marker: { color: '#007bff' } }];
+      layout = { width: 700, height: 400, title: 'Result', xaxis: { title: keys[0], type: 'category' }, yaxis: { title: keys[1] } };
     }
 
     Plotly.newPlot(chartRef.current, plotData, layout);
   }, [chartData, chartType]);
 
-  // ---------- UI ----------
   if (!token) {
     return (
       <div className="container">
         <h1>AI Business Intelligence</h1>
-
         <div className="card auth-card">
           <h2>{authMode === 'login' ? 'Login' : 'Create Account'}</h2>
-
           <form onSubmit={handleAuthSubmit} className="auth-form">
-            <input
-              type="email"
-              placeholder="Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              autoComplete="email"
-            />
-            <input
-              type="password"
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              autoComplete={
-                authMode === 'login' ? 'current-password' : 'new-password'
-              }
-            />
-            <button type="submit" disabled={authLoading}>
-              {authLoading
-                ? 'Please wait...'
-                : authMode === 'login'
-                ? 'Login'
-                : 'Register'}
-            </button>
+            <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
+            <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={authMode === 'login' ? 'current-password' : 'new-password'} />
+            <button type="submit" disabled={authLoading}>{authLoading ? 'Please wait...' : authMode === 'login' ? 'Login' : 'Register'}</button>
           </form>
-
           {authError && <p className="error">{authError}</p>}
           {authInfo && <p className="info">{authInfo}</p>}
-
           <p className="switch-mode">
-            {authMode === 'login' ? (
-              <>
-                Account nahi hai?{' '}
-                <span
-                  onClick={() => {
-                    setAuthMode('register');
-                    setAuthError('');
-                    setAuthInfo('');
-                  }}
-                >
-                  Register karein
-                </span>
-              </>
-            ) : (
-              <>
-                Pehle se account hai?{' '}
-                <span
-                  onClick={() => {
-                    setAuthMode('login');
-                    setAuthError('');
-                    setAuthInfo('');
-                  }}
-                >
-                  Login karein
-                </span>
-              </>
-            )}
+            {authMode === 'login' ? (<>Account nahi hai? <span onClick={() => { setAuthMode('register'); setAuthError(''); setAuthInfo(''); }}>Register karein</span></>) : (<>Pehle se account hai? <span onClick={() => { setAuthMode('login'); setAuthError(''); setAuthInfo(''); }}>Login karein</span></>)}
           </p>
         </div>
       </div>
@@ -328,35 +232,16 @@ function App() {
         <h1>AI Business Intelligence</h1>
         <div className="user-box">
           <span>👤 {userEmail}</span>
-          <button className="logout-btn" onClick={() => handleLogout()}>
-            Logout
-          </button>
+          <button className="logout-btn" onClick={() => handleLogout()}>Logout</button>
         </div>
       </div>
 
       <div className="card">
         <h2>Ask a Question</h2>
-        <input
-          type="text"
-          value={question}
-          onChange={(e) => setQuestion(e.target.value)}
-          onKeyDown={(e) => e.key === 'Enter' && runQuery(question)}
-          placeholder="e.g., Which product generated highest revenue?"
-        />
-        <button onClick={() => runQuery(question)} disabled={loading}>
-          {loading ? 'Analyzing...' : 'Ask AI'}
-        </button>
-
+        <input type="text" value={question} onChange={(e) => setQuestion(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && runQuery(question)} placeholder="e.g., Which product generated highest revenue?" />
+        <button onClick={() => runQuery(question)} disabled={loading}>{loading ? 'Analyzing...' : 'Ask AI'}</button>
         <div className="samples">
-          {SAMPLE_QUESTIONS.map((q) => (
-            <span
-              key={q}
-              className="chip"
-              onClick={() => !loading && handleSampleClick(q)}
-            >
-              {q}
-            </span>
-          ))}
+          {SAMPLE_QUESTIONS.map((q) => (<span key={q} className="chip" onClick={() => !loading && handleSampleClick(q)}>{q}</span>))}
         </div>
       </div>
 
@@ -366,13 +251,7 @@ function App() {
         <div className="card result-card">
           <h2>💡 AI Insight</h2>
           <p style={{ whiteSpace: 'pre-line', lineHeight: 1.6 }}>{answer}</p>
-
-          {sql && (
-            <>
-              <h3>Generated SQL</h3>
-              <pre>{sql}</pre>
-            </>
-          )}
+          {sql && (<><h3>Generated SQL</h3><pre>{sql}</pre></>)}
         </div>
       )}
 
@@ -380,15 +259,7 @@ function App() {
         <div className="card">
           <h2>Visualization</h2>
           <div className="chart-switch">
-            {CHART_TYPES.map((t) => (
-              <button
-                key={t.id}
-                className={`chart-btn ${chartType === t.id ? 'active' : ''}`}
-                onClick={() => setChartType(t.id)}
-              >
-                {t.label}
-              </button>
-            ))}
+            {CHART_TYPES.map((t) => (<button key={t.id} className={`chart-btn ${chartType === t.id ? 'active' : ''}`} onClick={() => setChartType(t.id)}>{t.label}</button>))}
           </div>
           <div ref={chartRef}></div>
         </div>
@@ -396,24 +267,12 @@ function App() {
 
       <div className="card">
         <h2>🕘 Query History</h2>
-        {history.length === 0 ? (
-          <p>Abhi koi history nahi hai.</p>
-        ) : (
-          history.map((h) => (
-            <div
-              key={h.id}
-              className="history-item"
-              onClick={() => {
-                setQuestion(h.natural_language_query);
-                runQuery(h.natural_language_query);
-              }}
-              title="Click karke dobara chalayein"
-            >
-              <span>{h.natural_language_query}</span>
-              <span className={`badge badge-${h.status}`}>{h.status}</span>
-            </div>
-          ))
-        )}
+        {history.length === 0 ? (<p>Abhi koi history nahi hai.</p>) : (history.map((h) => (
+          <div key={h.id} className="history-item" onClick={() => { setQuestion(h.natural_language_query); runQuery(h.natural_language_query); }} title="Click karke dobara chalayein">
+            <span>{h.natural_language_query}</span>
+            <span className={`badge badge-${h.status}`}>{h.status}</span>
+          </div>
+        )))}
       </div>
     </div>
   );
