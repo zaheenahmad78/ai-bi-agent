@@ -1,0 +1,161 @@
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+h1 {
+  text-align: center;
+  color: #0056b3;
+}
+.card {
+  background: #ffffff;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+input {
+  width: 70%;
+  padding: 10px;
+  margin-right: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+button {
+  padding: 10px 20px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+button:hover {
+  background: #0056b3;
+}
+button:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+.error {
+  color: red;
+  font-weight: bold;
+  text-align: center;
+}
+.info {
+  color: #28a745;
+  font-weight: bold;
+  text-align: center;
+}
+pre {
+  background: #282c34;
+  color: #61dafb;
+  padding: 15px;
+  border-radius: 5px;
+  overflow-x: auto;
+  font-size: 14px;
+  text-align: left;
+}
+
+/* ---------- Auth ---------- */
+.auth-card {
+  max-width: 400px;
+  margin: 30px auto;
+}
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.auth-form input {
+  width: 100%;
+  margin-right: 0;
+}
+.switch-mode {
+  margin-top: 15px;
+  font-size: 14px;
+}
+.switch-mode span {
+  color: #007bff;
+  cursor: pointer;
+  font-weight: bold;
+}
+.switch-mode span:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.user-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+.logout-btn {
+  padding: 6px 14px;
+  font-size: 14px;
+  background: #dc3545;
+}
+.logout-btn:hover {
+  background: #b02a37;
+}
+
+/* ---------- Sample question chips ---------- */
+.samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 15px;
+}
+.chip {
+  font-size: 13px;
+  padding: 6px 12px;
+  border: 1px solid #cfe2ff;
+  background: #eef5ff;
+  color: #0056b3;
+  border-radius: 16px;
+  cursor: pointer;
+}
+.chip:hover {
+  background: #d8e9ff;
+}
+
+/* ---------- Query History ---------- */
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border: 1px solid #e3e3e3;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 14px;
+}
+.history-item:hover {
+  background: #f0f7ff;
+}
+.badge {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  color: white;
+  background: #888;
+  white-space: nowrap;
+}
+.badge-success { background: #28a745; }
+.badge-blocked { background: #e0a800; }
+.badge-failed { background: #dc3545; }

@@ -1,0 +1,22 @@
+﻿# secrets
+.env
+*.env
+!.env.example
+
+# test file (JWT token hai)
+test.http
+
+# python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# node
+node_modules/
+frontend/dist/
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
