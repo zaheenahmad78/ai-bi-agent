@@ -81,6 +81,7 @@ def generate_sql_from_question(question: str) -> str:
     5. The SECOND column must be a numeric value (e.g., total revenue, count, sum) for the Y-axis.
     6. Add an ORDER BY clause to sort the results and a LIMIT clause (e.g., LIMIT 10) to show only the top results.
     7. If the question asks to modify or delete data, return exactly: SELECT 'blocked' AS name, 0 AS value
+    8. For trend or over-time questions, group by month and ORDER BY the date ascending (oldest first).
 
     Schema:
     {schema}

@@ -153,8 +153,19 @@ function App() {
 
       if (res.data.chart_data && res.data.chart_data.data) {
         const rows = res.data.chart_data.data;
-        setChartType(detectChartType(rows));
-        setChartData(rows);
+        const type = detectChartType(rows);
+        let finalRows = rows;
+
+        // Time data ko purane se naye ke order mein lagao
+        if (type === 'line') {
+          const key = Object.keys(rows[0])[0];
+          finalRows = [...rows].sort((a, b) =>
+            String(a[key]).localeCompare(String(b[key]))
+          );
+        }
+
+        setChartType(type);
+        setChartData(finalRows);
       }
       fetchHistory();
     } catch (err) {
