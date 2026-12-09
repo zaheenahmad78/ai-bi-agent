@@ -54,13 +54,13 @@ If you deploy your own copy, add your frontend URL to `allow_origins` in `backen
    ```bash
    docker compose up --build
    ```
+   The backend runs `setup_db.py` on start: it creates the tables, loads sample data and creates the read-only role.
 3. Start the frontend in a second terminal:
    ```bash
    cd frontend
    npm install
    npm run dev
    ```
-   The backend runs `setup_db.py` on start: it creates the tables, loads sample data and creates the read-only role.
 4. Open http://localhost:5173, register an account and ask a question.
 
 ## API Endpoints
@@ -87,7 +87,7 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-The tests use a real Postgres and a fake LLM, so they need no API key. They cover the validator (33 unsafe queries), the read-only role, the retry loop, schema retrieval, rate limiting and the API. GitHub Actions runs them on every push.
+The tests use a real Postgres and a fake LLM, so they need no API key. They cover the validator (40+ unsafe queries), the read-only role, the retry loop, schema retrieval, rate limiting and the API. GitHub Actions runs them on every push.
 
 Measuring the real model: `python -m eval.run_eval` asks the 30 questions in `backend/eval/questions.json`, compares each result with a hand-written gold SQL and records accuracy and latency in `backend/eval/results_*.md`. Run it with and without `--no-retrieval` and paste both numbers here.
 
