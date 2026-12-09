@@ -45,11 +45,13 @@ services:
       ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES}
       OPENAI_API_KEY: ${OPENAI_API_KEY}
       APP_ENV: ${APP_ENV}
+      READONLY_DATABASE_URL: ${READONLY_DATABASE_URL}
+      READONLY_DB_PASSWORD: ${READONLY_DB_PASSWORD}
     ports:
       - "8000:8000"
     volumes:
       - ./backend:/app
-    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --
+    command: sh -c "python setup_db.py && uvicorn app.main:app --host 0.0.0.0 --port 8000"
 
 volumes:
   postgres_data:

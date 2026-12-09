@@ -164,6 +164,8 @@ function App() {
     } catch (err) {
       if (err.response?.status === 401) {
         handleLogout('Session expire ho gaya. Dobara login karein.');
+      } else if (err.response?.status === 429) {
+        setError(err.response.data?.detail || 'Too many requests. Please wait a minute.');
       } else {
         setError('Query failed. Backend check karein.');
       }

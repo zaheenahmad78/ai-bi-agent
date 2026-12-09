@@ -1,15 +1,14 @@
+import logging
 from typing import List
 from fastapi import APIRouter, Depends
 from app.database import SessionLocal
 from app.schemas import QueryRequest, QueryResponse, QueryHistoryOut
 from app.models import User, QueryHistory
 from app.core.security import get_current_user
-from app.services.ai_service import (
-    generate_sql_from_question,
-    execute_sql_and_get_answer,
-    validate_sql,
-    generate_insight,
-)
+from app.core.rate_limit import limit_query
+from app.services.agent import run_agent
+
+logger = logging.getLogger("bi_agent")
 
 router = APIRouter(prefix="/query", tags=["query"])
 
@@ -28,77 +27,33 @@ def save_history(user_id: int, question: str, response: QueryResponse):
         db.add(record)
         db.commit()
     except Exception:
+        logger.exception("Could not save query history")
         db.rollback()
     finally:
         db.close()
 
 
 def process_question(question: str) -> QueryResponse:
-    generated_sql = None
     try:
-        # 1. Question se SQL banao
-        generated_sql = generate_sql_from_question(question)
-
-        # 2. SQL validate karo
-        try:
-            safe_sql = validate_sql(generated_sql)
-        except ValueError as ve:
-            return QueryResponse(
-                answer=f"This request was blocked for safety. {ve}",
-                sql=generated_sql,
-                status="blocked"
-            )
-
-        # 3. SQL execute karo
-        data = execute_sql_and_get_answer(safe_sql)
-
-        if isinstance(data, dict) and "error" in data:
-            return QueryResponse(
-                answer=f"Query execution failed: {data['error']}",
-                sql=safe_sql,
-                status="failed"
-            )
-
-        # 4. "blocked" marker check
-        if (
-            data
-            and len(data) == 1
-            and str(list(data[0].values())[0]).lower() == "blocked"
-        ):
-            return QueryResponse(
-                answer="This request was blocked for safety. Only read-only questions about your business data are allowed.",
-                sql=safe_sql,
-                status="blocked"
-            )
-
-        if not data:
-            return QueryResponse(
-                answer="No data found for your question.",
-                sql=safe_sql,
-                status="success"
-            )
-
-        # 5. AI insight
-        insight = generate_insight(question, data)
-        answer = insight or f"Here is the data I found: {data[:3]}"
-
+        state = run_agent(question)
+    except Exception:
+        logger.exception("Agent failed")
         return QueryResponse(
-            answer=answer,
-            sql=safe_sql,
-            chart_data={"data": data},
-            status="success"
+            answer="Something went wrong while answering. Please try again.",
+            status="failed",
         )
 
-    except Exception as e:
-        return QueryResponse(
-            answer=f"An error occurred: {str(e)}",
-            sql=generated_sql,
-            status="failed"
-        )
+    data = state.get("data")
+    return QueryResponse(
+        answer=state["answer"],
+        sql=state.get("sql"),
+        chart_data={"data": data} if data else None,
+        status=state["status"],
+    )
 
 
 @router.post("/", response_model=QueryResponse)
-def run_query(payload: QueryRequest, current_user: User = Depends(get_current_user)):
+def run_query(payload: QueryRequest, current_user: User = Depends(limit_query)):
     response = process_question(payload.question)
     save_history(current_user.id, payload.question, response)
     return response

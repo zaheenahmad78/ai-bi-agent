@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 from datetime import datetime
 from typing import Optional
 
@@ -23,7 +23,7 @@ class Token(BaseModel):
     token_type: str
 
 class QueryRequest(BaseModel):
-    question: str
+    question: str = Field(min_length=1, max_length=500)
 
 class QueryResponse(BaseModel):
     answer: str

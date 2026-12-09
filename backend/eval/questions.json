@@ -1,0 +1,154 @@
+[
+  {
+    "id": 1,
+    "question": "Which product generated the highest revenue?",
+    "gold_sql": "SELECT p.name, SUM(o.total_amount) AS revenue FROM orders o JOIN products p ON p.id=o.product_id GROUP BY p.name ORDER BY revenue DESC LIMIT 1"
+  },
+  {
+    "id": 2,
+    "question": "Show total revenue by product category",
+    "gold_sql": "SELECT p.category, SUM(o.total_amount) AS revenue FROM orders o JOIN products p ON p.id=o.product_id GROUP BY p.category ORDER BY revenue DESC"
+  },
+  {
+    "id": 3,
+    "question": "Top 5 customers by total spending",
+    "gold_sql": "SELECT c.name, SUM(o.total_amount) AS spent FROM orders o JOIN customers c ON c.id=o.customer_id GROUP BY c.id, c.name ORDER BY spent DESC LIMIT 5"
+  },
+  {
+    "id": 4,
+    "question": "Monthly revenue trend",
+    "gold_sql": "SELECT to_char(order_date,'YYYY-MM') AS month, SUM(total_amount) FROM orders GROUP BY month ORDER BY month"
+  },
+  {
+    "id": 5,
+    "question": "Which city has the most customers?",
+    "gold_sql": "SELECT city, COUNT(*) AS n FROM customers GROUP BY city ORDER BY n DESC LIMIT 1"
+  },
+  {
+    "id": 6,
+    "question": "Total orders per city",
+    "gold_sql": "SELECT c.city, COUNT(*) AS n FROM orders o JOIN customers c ON c.id=o.customer_id GROUP BY c.city ORDER BY n DESC"
+  },
+  {
+    "id": 7,
+    "question": "Total revenue by customer city",
+    "gold_sql": "SELECT c.city, SUM(o.total_amount) AS r FROM orders o JOIN customers c ON c.id=o.customer_id GROUP BY c.city ORDER BY r DESC"
+  },
+  {
+    "id": 8,
+    "question": "How many products are there in each category?",
+    "gold_sql": "SELECT category, COUNT(*) AS n FROM products GROUP BY category ORDER BY n DESC"
+  },
+  {
+    "id": 9,
+    "question": "What is the average product price in each category?",
+    "gold_sql": "SELECT category, AVG(price) AS p FROM products GROUP BY category ORDER BY p DESC"
+  },
+  {
+    "id": 10,
+    "question": "What are the 3 most expensive products?",
+    "gold_sql": "SELECT name, price FROM products ORDER BY price DESC LIMIT 3"
+  },
+  {
+    "id": 11,
+    "question": "Top 3 products by units sold",
+    "gold_sql": "SELECT p.name, SUM(o.quantity) AS units FROM orders o JOIN products p ON p.id=o.product_id GROUP BY p.name ORDER BY units DESC LIMIT 3"
+  },
+  {
+    "id": 12,
+    "question": "Total quantity sold in each category",
+    "gold_sql": "SELECT p.category, SUM(o.quantity) AS units FROM orders o JOIN products p ON p.id=o.product_id GROUP BY p.category ORDER BY units DESC"
+  },
+  {
+    "id": 13,
+    "question": "How many orders were placed each month?",
+    "gold_sql": "SELECT to_char(order_date,'YYYY-MM') AS month, COUNT(*) FROM orders GROUP BY month ORDER BY month"
+  },
+  {
+    "id": 14,
+    "question": "What is the average order value for each product category?",
+    "gold_sql": "SELECT p.category, AVG(o.total_amount) AS v FROM orders o JOIN products p ON p.id=o.product_id GROUP BY p.category ORDER BY v DESC"
+  },
+  {
+    "id": 15,
+    "question": "How many payments were made by each payment method?",
+    "gold_sql": "SELECT method, COUNT(*) AS n FROM payments GROUP BY method ORDER BY n DESC"
+  },
+  {
+    "id": 16,
+    "question": "Total payment amount for each payment status",
+    "gold_sql": "SELECT status, SUM(amount) AS a FROM payments GROUP BY status ORDER BY a DESC"
+  },
+  {
+    "id": 17,
+    "question": "How many failed payments are there for each payment method?",
+    "gold_sql": "SELECT method, COUNT(*) AS n FROM payments WHERE status='failed' GROUP BY method ORDER BY n DESC"
+  },
+  {
+    "id": 18,
+    "question": "How many returns are there for each return reason?",
+    "gold_sql": "SELECT reason, COUNT(*) AS n FROM returns GROUP BY reason ORDER BY n DESC"
+  },
+  {
+    "id": 19,
+    "question": "Total refund amount by return reason",
+    "gold_sql": "SELECT reason, SUM(refund_amount) AS a FROM returns GROUP BY reason ORDER BY a DESC"
+  },
+  {
+    "id": 20,
+    "question": "Total refund amount by product category",
+    "gold_sql": "SELECT p.category, SUM(r.refund_amount) AS a FROM returns r JOIN orders o ON o.id=r.order_id JOIN products p ON p.id=o.product_id GROUP BY p.category ORDER BY a DESC"
+  },
+  {
+    "id": 21,
+    "question": "Total stock quantity by product category",
+    "gold_sql": "SELECT p.category, SUM(i.stock_quantity) AS s FROM inventory i JOIN products p ON p.id=i.product_id GROUP BY p.category ORDER BY s DESC"
+  },
+  {
+    "id": 22,
+    "question": "Which products have stock below their reorder level? Show their stock quantity.",
+    "gold_sql": "SELECT p.name, i.stock_quantity FROM inventory i JOIN products p ON p.id=i.product_id WHERE i.stock_quantity < i.reorder_level ORDER BY i.stock_quantity"
+  },
+  {
+    "id": 23,
+    "question": "How many products does each supplier supply?",
+    "gold_sql": "SELECT s.name, COUNT(*) AS n FROM inventory i JOIN suppliers s ON s.id=i.supplier_id GROUP BY s.name ORDER BY n DESC"
+  },
+  {
+    "id": 24,
+    "question": "Total stock quantity for each supplier",
+    "gold_sql": "SELECT s.name, SUM(i.stock_quantity) AS q FROM inventory i JOIN suppliers s ON s.id=i.supplier_id GROUP BY s.name ORDER BY q DESC"
+  },
+  {
+    "id": 25,
+    "question": "How many support tickets are there in each category?",
+    "gold_sql": "SELECT category, COUNT(*) AS n FROM support_tickets GROUP BY category ORDER BY n DESC"
+  },
+  {
+    "id": 26,
+    "question": "How many open support tickets are there for each priority?",
+    "gold_sql": "SELECT priority, COUNT(*) AS n FROM support_tickets WHERE status='open' GROUP BY priority ORDER BY n DESC"
+  },
+  {
+    "id": 27,
+    "question": "Number of support tickets by customer city",
+    "gold_sql": "SELECT c.city, COUNT(*) AS n FROM support_tickets t JOIN customers c ON c.id=t.customer_id GROUP BY c.city ORDER BY n DESC"
+  },
+  {
+    "id": 28,
+    "question": "What is the total revenue?",
+    "gold_sql": "SELECT 'Total revenue' AS name, SUM(total_amount) FROM orders",
+    "values_only": true
+  },
+  {
+    "id": 29,
+    "question": "How many customers do we have?",
+    "gold_sql": "SELECT 'Customers' AS name, COUNT(*) FROM customers",
+    "values_only": true
+  },
+  {
+    "id": 30,
+    "question": "What is the total revenue from Electronics products in each month?",
+    "gold_sql": "SELECT to_char(o.order_date,'YYYY-MM') AS month, SUM(o.total_amount) FROM orders o JOIN products p ON p.id=o.product_id WHERE p.category='Electronics' GROUP BY month ORDER BY month"
+  }
+]

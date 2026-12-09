@@ -17,4 +17,5 @@ COPY . .
 EXPOSE 8000
 
 # Yahan $PORT use kiya gaya hai jo cloud platforms provide karte hain
-CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
+# setup_db.py: tables, sample data aur (READONLY_DB_PASSWORD set ho toh) read-only role. Baar baar chalana safe hai.
+CMD ["sh", "-c", "python setup_db.py && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

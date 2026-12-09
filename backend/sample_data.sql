@@ -1,27 +1,4 @@
--- Tables create karein
-CREATE TABLE IF NOT EXISTS customers (
-    id SERIAL PRIMARY KEY,
-    name VARCHAR(100),
-    city VARCHAR(50),
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE IF NOT EXISTS products (
-    id SERIAL PRIMARY KEY,
-    name VARCHAR(100),
-    category VARCHAR(50),
-    price NUMERIC(10, 2)
-);
-
-CREATE TABLE IF NOT EXISTS orders (
-    id SERIAL PRIMARY KEY,
-    customer_id INT REFERENCES customers(id),
-    product_id INT REFERENCES products(id),
-    quantity INT,
-    total_amount NUMERIC(10, 2),
-    order_date DATE
-);
-
+-- Starting sample data (tables schema.sql mein hain; setup_db.py chalayein)
 -- Dummy Data Insert karein
 INSERT INTO customers (name, city) VALUES 
 ('Rahul Sharma', 'Mumbai'),
