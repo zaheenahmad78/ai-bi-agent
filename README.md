@@ -89,12 +89,14 @@ pytest
 
 The tests use a real Postgres and a fake LLM, so they need no API key. They cover the validator (40+ unsafe queries), the read-only role, the retry loop, schema retrieval, rate limiting and the API. GitHub Actions runs them on every push.
 
-Measuring the real model: `python -m eval.run_eval` asks the 30 questions in `backend/eval/questions.json`, compares each result with a hand-written gold SQL and records accuracy and latency in `backend/eval/results_*.md`. Run it with and without `--no-retrieval` and paste both numbers here.
+Measuring the real model: `python -m eval.run_eval` asks the 30 questions in `backend/eval/questions.json`, compares each result with a hand-written gold SQL and records accuracy and latency in `backend/eval/results_*.md`. Run it with `--no-retrieval` to send the full schema instead.
 
-| | Correct | Avg latency |
-|---|---|---|
-| Schema retrieval | not measured yet | not measured yet |
-| Full schema | not measured yet | not measured yet |
+| | Correct | Avg latency | Median |
+|---|---|---|---|
+| Schema retrieval | 29/30 | 2.5 s | 2.1 s |
+| Full schema | 29/30 | 2.7 s | 2.1 s |
+
+Model: openai/gpt-oss-20b, 30-question internal set, single run (2026-12-13). Both modes missed the same question (#5, "Which city has the most customers?"). Full per-question results are in `backend/eval/results_retrieval.md` and `backend/eval/results_full_schema.md`.
 
 ## Roadmap
 CSV/PDF export, forecasting, schema retrieval with embeddings.
