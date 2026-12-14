@@ -95,8 +95,8 @@ Measuring the real model: `python -m eval.run_eval` asks the 30 questions in `ba
 |---|---|---|---|
 | Schema retrieval | 29/30 | 2.5 s | 2.1 s |
 | Full schema | 29/30 | 2.7 s | 2.1 s |
+Model: openai/gpt-oss-20b, 30-question internal set, single run (2026-12-13). Both modes missed the same question (#5, "Which city has the most customers?"): the model returned the full ranked city list while the gold query expects only the top city (LIMIT 1). Full per-question results are in `backend/eval/results_retrieval.md` and `backend/eval/results_full_schema.md`.
 
-Model: openai/gpt-oss-20b, 30-question internal set, single run (2026-12-13). Both modes missed the same question (#5, "Which city has the most customers?"). Full per-question results are in `backend/eval/results_retrieval.md` and `backend/eval/results_full_schema.md`.
 
 ## Roadmap
 CSV/PDF export, forecasting, schema retrieval with embeddings.
