@@ -1,5 +1,7 @@
 # AI Business Intelligence Agent
 
+> Project history: first built in 2024, rebuilt in 2026 with a LangGraph agent, sqlglot SQL validation, a read-only Postgres role and an evaluation set.
+
 Ask questions about your business data in plain English and get an AI-written insight, the generated SQL, and an interactive chart.
 
 ## Live Demo
