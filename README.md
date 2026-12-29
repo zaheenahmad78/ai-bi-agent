@@ -22,7 +22,7 @@ To try it, open the web app, register an account and ask a question.
 
 ## Features
 - Natural language to SQL (Groq LLM, OpenAI-compatible API)
-- AI-written business insights from the query result
+- AI-written business insights from the query result. Key figures (highest, lowest, largest rise or drop, change over the period) are computed in plain Python and passed to the model, so the model does not do the arithmetic
 - LangGraph agent: retrieve schema, generate SQL, validate, execute, write insight. If the SQL is wrong or fails, the error goes back to the model for up to 3 attempts
 - Schema retrieval: only the tables relevant to the question are sent to the model (8 tables, keyword-weighted match plus foreign-key join paths)
 - Safe by design, in layers:
@@ -89,7 +89,7 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-The tests use a real Postgres and a fake LLM, so they need no API key. They cover the validator (40+ unsafe queries), the read-only role, the retry loop, schema retrieval, rate limiting and the API. GitHub Actions runs them on every push.
+The tests use a real Postgres and a fake LLM, so they need no API key. They cover the validator (40+ unsafe queries), the read-only role, the retry loop, schema retrieval, the insight figures, rate limiting and the API. GitHub Actions runs them on every push.
 
 Measuring the real model: `python -m eval.run_eval` asks the 30 questions in `backend/eval/questions.json`, compares each result with a hand-written gold SQL and records accuracy and latency in `backend/eval/results_*.md`. Run it with `--no-retrieval` to send the full schema instead.
 
